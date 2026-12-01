@@ -200,8 +200,6 @@ class Encoder:
         self._compute_scores()
         new_dict = self._create_dict()
 
-        with open("output/new_seasons_text_dict.json", "w+", encoding="utf-8") as f:
-            json.dump(new_dict, f, ensure_ascii=False, indent=4)
         encoded_dict1 = encode_text_data(self._text_dict_1, new_dict)
         encoded_dict1.update(encode_text_data(new_dict))
         encoded_dict2 = encode_text_data(self._text_dict_2, new_dict)
